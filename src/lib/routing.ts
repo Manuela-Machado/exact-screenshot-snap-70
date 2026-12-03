@@ -49,7 +49,7 @@ export async function osrm(points: LngLat[]): Promise<Route | null> {
     };
     mem.set(key, route);
     save();
-    void supabase.from("route_cache").insert({ cache_key: cacheKey, geometry: { type: "LineString", coordinates: route.geometry } as Json, duration_s: route.durationS ?? 0, distance_m: route.distanceM ?? 0 }).then(() => undefined);
+    void supabase.from("route_cache").insert({ cache_key: cacheKey, geometry: { type: "LineString", coordinates: route.geometry } as NonNullable<Json>, duration_s: route.durationS ?? 0, distance_m: route.distanceM ?? 0 }).then(() => undefined);
     return route;
   } catch {
     return null;
