@@ -1,0 +1,2 @@
+DROP POLICY IF EXISTS "Public can read feedback categories" ON public.feedback_categories;
+CREATE POLICY "Public can read valid feedback categories" ON public.feedback_categories FOR SELECT TO anon, authenticated USING (char_length(id) >= 1 AND char_length(nome) >= 1 AND ordem >= 0);
